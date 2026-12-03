@@ -1,0 +1,1 @@
+console.log("FranchiseForge JavaScript is connected!");
