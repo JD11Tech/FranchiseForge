@@ -14,7 +14,7 @@
     <aside class="sidebar">
       <h1>Franchise Forge</h1>
 
-      <nav class="sidebar-nav">
+      <nav class="sidebar-nav" aria-label="Main">
         
         <a href="#dashboard" class="active">Dashboard</a>
         <a href="#roster">Roster</a>
@@ -25,6 +25,79 @@
         <a href="#draft">Draft Center</a>
       </nav>
     </aside>
+    
+    <main class="main-content">
+
+      <section id="dashboard" class="view active">
+        <header class="dashboard-header">
+          <p class="team-info">Dallas Cowboys &bull; 2028 Season</p>
+          <h2>Dashboard</h2>
+          <select id="team-select">
+            <option value="cowboys">Dallas Cowboys</option>
+            <option value="eagles">Philadelphia</option>
+          </select>
+        </header>
+        <div class="card-grid">
+          
+          <div class="card">
+            <h3>Available Cap Space</h3>
+            <p id="cap-space">$42M</p>
+          </div>
+
+          <div class="card">
+            <h3>Roster Size</h3>
+            <p id="roster-size">53 / 53</p>
+          </div>
+
+          <div class="card">
+            <h3>Season Record</h3>
+            <p id="season-record">8-3</p>
+          </div>
+
+          <div class="card">
+            <h3>Projected 2029 Cap</h3>
+            <p id="projected-cap">$68M</p>
+          </div>
+
+        </div>
+        
+      </section>
+
+      <section id="roster" class="view">
+        <h2>Roster</h2>
+        <p>Manage your team's players here.</p>
+      </section>
+      
+      <section id="contracts" class="view">
+        <h2>Contracts</h2>
+        <p>Manage your player contracts here</p>
+      </section>
+
+      <section id="salary-cap" class="view">
+        <h2>Salary Cap</h2>
+        <p>Manage you team's salary cap here</p>
+      </section>
+
+      <section id="trades" class="view">
+        <h2>Trades</h2>
+        <p>Manage player trades here.</p>
+      </section>
+
+      <section id="league" class="view">
+        <h2>League Hub</h2>
+        <p>View league standings and information here</p>
+      </section>
+
+      <section id="draft" class="view">
+        <h2>Draft Center</h2>
+        <p>Manage you draft picks and prospects here</p>
+      </section>
+
+
+
+
+    </main>
+
   </div>
 
 

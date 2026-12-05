@@ -1,3 +1,7 @@
+.root {
+  --team-color: #003594;
+}
+
 body {
   background-color: #101820;
   color: rgb(246, 247, 247);
@@ -38,3 +42,56 @@ body {
   font-weight: bold;
 }
 
+.app-container {
+  display: flex;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+.team-info {
+  color: var(--team-color);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.dashboard-header h2 {
+  font-size: 32px;
+  margin-top: 8px;
+}
+
+.card {
+  background-color: #1c2631;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.card h3 {
+  color: #b5c6d8;
+  font-size: 16px;
+  font-weight: normal;
+  margin-top: 0;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
