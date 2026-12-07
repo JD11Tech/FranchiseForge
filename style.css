@@ -95,3 +95,86 @@ body {
 .view.active {
   display: block;
 }
+
+.roster-header {
+  margin-bottom: 24px;
+}
+
+.roster-header h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+#player-search {
+  background-color: #172338;
+  color: #ffffff;
+  padding: 12px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+}
+
+#position-filter,
+#roster-sort {
+  background-color: #172338;
+  color: #ffffff;
+  padding: 12px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.roster-controls{
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #172338;
+  border-radius: 8px;
+}
+
+.roster-table th {
+  padding: 14px;
+  text-align: left;
+  background-color: #263951;
+  color: #ffffff;
+  border-bottom: 2px solid #334155;
+}
+
+.roster-table td {
+  padding: 14px;
+  color: #e2e8f0;
+  border-bottom: 1px solid #334155;
+}
+
+.roster-table tbody tr:hover {
+  background-color: #263951;
+}
+
+@media (max-width: 768px) {
+  .roster-controls {
+    flex-direction: column;
+  }
+
+  #position-filter,
+  #roster-sort {
+    width: 100%;
+  }
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+  width: auto;
+  min-height: auto;
+  }
+}
+
+ .roster-table-wrapper {
+    overflow-x: auto;
+  }

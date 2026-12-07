@@ -64,8 +64,49 @@
       </section>
 
       <section id="roster" class="view">
-        <h2>Roster</h2>
-        <p>Manage your team's players here.</p>
+        <header class="roster-header">
+          <h2>Team Roster</h2>
+          <p>View and manage your players.</p>
+        </header>
+
+      <div class="roster-controls">
+        <input
+          type="search"
+          id="player-search"
+          placeholder="Search players..."
+          aria-label="Search players"
+          >
+        
+        <select id="position-filter" aria-label="Filter by position">
+          <option value="all">All positions</option>
+          <option value="QB">QB</option>
+          <option value="HB">HB</option>
+          <option value="WR">WR</option>
+        </select>
+
+        <select id="roster-sort" aria-label="Sort players">
+          <option value="overall">Overall Rating</option>
+          <option value="name">Player Name</option>
+          <option value="age">Age</option>
+        </select>
+      </div>
+      <div class="roster-table-wrapper">
+        <table class="roster-table">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Position</th>
+              <th>OVR</th>
+              <th>Age</th>
+            </tr>
+          </thead>
+
+          <tbody id="roster-body">
+
+          </tbody>
+        </table>
+      </div>
+
       </section>
       
       <section id="contracts" class="view">

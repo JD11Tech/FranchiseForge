@@ -89,8 +89,40 @@ function updateDashboard (selectedTeam) {
   document.documentElement.style.setProperty(
     "--team-color",
     selectedTeam.color
-  )
+  );
 };
 
 updateDashboard(team);
 
+//player objects & array
+const player = {
+  name: "Dak Prescott",
+  position: "QB",
+  overall: 89,
+  age: 35,
+};
+
+
+
+const player2 = {
+  name: "CeeDee Lamb",
+  position: "WR",
+  overall: 94,
+  age: 29,
+};
+
+const player3 = {
+  name: "Micah Parsons",
+  position: "DE",
+  overall: 95,
+  age: 29,
+};
+
+const roster = [
+  player,
+  player2,
+];
+
+roster.push(player3);
+
+console.log(roster[2].overall);
