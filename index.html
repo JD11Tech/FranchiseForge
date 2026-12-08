@@ -12,31 +12,56 @@
   <div class="app-container">
 
     <aside class="sidebar">
-      <h1>Franchise Forge</h1>
 
-      <nav class="sidebar-nav" aria-label="Main">
-        
-        <a href="#dashboard" class="active">Dashboard</a>
-        <a href="#roster">Roster</a>
-        <a href="#contracts">Contracts</a>
-        <a href="#salary-cap">Salary Cap</a>
-        <a href="#trades">Trades</a>
-        <a href="#league">League Hub</a>
-        <a href="#draft">Draft Center</a>
-      </nav>
-    </aside>
-    
+      <div class="sidebar-brand">
+      <div class="brand-logo">FF</div>
+
+        <h1>Franchise<span>Forge</span></h1>
+
+        <p class="brand-tagline">
+        Your Franchise Command Center
+        </p>
+      </div>
+
+  <nav class="sidebar-nav" aria-label="Main">
+    <a href="#dashboard" class="active">Dashboard</a>
+    <a href="#roster">Roster</a>
+    <a href="#contracts">Contracts</a>
+    <a href="#salary-cap">Salary Cap</a>
+    <a href="#trades">Trades</a>
+    <a href="#league">League Hub</a>
+    <a href="#draft">Draft Center</a>
+  </nav>
+
+</aside>
+
+
     <main class="main-content">
+      
+      <header class="shared-header">
+        <p class="team-info">Dallas Cowboys &bull; 2028 Season</p>
 
+        <select id="team-select" aria-label="Select franchise">
+        <option value="cowboys">Dallas Cowboys</option>
+        <option value="eagles">Philadelphia Eagles</option>
+        </select>
+      </header>
       <section id="dashboard" class="view active">
         <header class="dashboard-header">
-          <p class="team-info">Dallas Cowboys &bull; 2028 Season</p>
           <h2>Dashboard</h2>
-          <select id="team-select">
-            <option value="cowboys">Dallas Cowboys</option>
-            <option value="eagles">Philadelphia</option>
-          </select>
         </header>
+
+        <div class="dashboard-brand-banner">
+        <div class="banner-content">
+          <h2>Build Your Legacy.</h2>
+          <p>Every Move Matters.</p>
+        </div>
+
+        <div class="banner-emblem" aria-hidden="true">
+          FF
+        </div>
+        </div>
+
         <div class="card-grid">
           
           <div class="card">

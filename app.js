@@ -22,6 +22,8 @@ const navLinks = document.querySelectorAll(".sidebar-nav a");
 
 const views = document.querySelectorAll(".view");
 
+const rosterSort = document.querySelector("#roster-sort");
+
 
 navLinks.forEach(function(links) {
   links.addEventListener("click", function() {
@@ -48,9 +50,13 @@ navLinks.forEach(function(links) {
   });
 
 
-  teamSelect.addEventListener("change", function() {
-    updateDashboard(teams[teamSelect.value]);
+teamSelect.addEventListener("change", function() {
+  const selectedTeam = teams[teamSelect.value];
+
+  updateDashboard(selectedTeam);
+  updateRoster();
 });
+
 
 const team = {
   name: "Dallas Cowboys",
@@ -61,6 +67,12 @@ const team = {
   losses: 3,
   projectedCap: 75000000,
   color: "#003594",
+
+  roster: [
+    { name: "Dak Prescott", position: "QB", overall: 89, age: 35 },
+    { name: "CeeDee Lamb", position: "WR", overall: 94, age: 29 },
+    { name: "Micah Parsons", position: "DE", overall: 95, age: 29 }
+  ]
 };
 
 const eagles = {
@@ -72,6 +84,12 @@ const eagles = {
   losses: 4,
   projectedCap: 62000000,
   color: "#004C54",
+
+  roster: [
+    { name: "Jalen Hurts", position: "QB", overall: 91, age: 30 },
+    { name: "A.J. Brown", position: "WR", overall: 93, age: 31 },
+    { name: "Saquon Barkley", position: "HB", overall: 94, age: 31 }
+  ]
 };
 
 const teams = {
@@ -94,35 +112,85 @@ function updateDashboard (selectedTeam) {
 
 updateDashboard(team);
 
-//player objects & array
-const player = {
-  name: "Dak Prescott",
-  position: "QB",
-  overall: 89,
-  age: 35,
-};
 
 
+const rosterBody = document.querySelector("#roster-body");
+const positionFilter = document.querySelector("#position-filter");
+const playerSearch = document.querySelector("#player-search");
 
-const player2 = {
-  name: "CeeDee Lamb",
-  position: "WR",
-  overall: 94,
-  age: 29,
-};
 
-const player3 = {
-  name: "Micah Parsons",
-  position: "DE",
-  overall: 95,
-  age: 29,
-};
+function renderRoster(players){
+  rosterBody.innerHTML = "";
 
-const roster = [
-  player,
-  player2,
-];
+  players.forEach(function(player){
+  console.log(player.name);
 
-roster.push(player3);
+  const row = document.createElement("tr");
+  row.innerHTML= `
+  <td>${player.name}</td>
+  <td>${player.position}</td>
+  <td>${player.overall}</td>
+  <td>${player.age}</td>
+  `;
+  rosterBody.appendChild(row);
+});
+}
 
-console.log(roster[2].overall);
+function updateRoster() {
+  const selectedTeam = teams[teamSelect.value];
+  const roster = selectedTeam.roster;
+
+  const selectedPosition = positionFilter.value;
+  const searchText = playerSearch.value.toLowerCase();
+  const selectedSort = rosterSort.value;
+
+  // Filter players by position and name
+  const filteredPlayers = roster.filter(function(player) {
+    const matchesPosition = selectedPosition === "all" ||
+                            player.position === selectedPosition;
+
+    const matchesSearch = player.name.toLowerCase().includes(searchText);
+
+    return matchesPosition && matchesSearch;
+  });
+
+
+  // Sort the filtered players
+  filteredPlayers.sort(function(a, b) {
+    if (selectedSort === "overall") {
+      return b.overall - a.overall;
+    }
+
+    if (selectedSort === "name") {
+      return a.name.localeCompare(b.name);
+    }
+
+    if (selectedSort === "age") {
+      return a.age - b.age;
+    }
+
+    return 0;
+  });
+
+  // Display the final roster
+  renderRoster(filteredPlayers);
+}
+
+
+updateRoster();
+
+positionFilter.addEventListener("change", function() {
+  updateRoster();
+});
+
+
+playerSearch.addEventListener("input", function() {
+  updateRoster();
+  });
+
+
+rosterSort.addEventListener("change", function() {
+  updateRoster();
+});
+
+
