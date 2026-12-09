@@ -67,6 +67,7 @@ const team = {
   losses: 3,
   projectedCap: 75000000,
   color: "#003594",
+  textColor: "#66A9FF",
 
   roster: [
     { name: "Dak Prescott", position: "QB", overall: 89, age: 35 },
@@ -84,6 +85,7 @@ const eagles = {
   losses: 4,
   projectedCap: 62000000,
   color: "#004C54",
+  textColor: "#5DD6C5",
 
   roster: [
     { name: "Jalen Hurts", position: "QB", overall: 91, age: 30 },
@@ -105,8 +107,8 @@ function updateDashboard (selectedTeam) {
   projectedCap.textContent = `$${selectedTeam.projectedCap / 1000000}M`;
   teamInfo.textContent = `${selectedTeam.name} • ${selectedTeam.season} Season`;
   document.documentElement.style.setProperty(
-    "--team-color",
-    selectedTeam.color
+  "--team-text-color",
+  selectedTeam.textColor
   );
 };
 

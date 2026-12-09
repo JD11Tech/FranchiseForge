@@ -1,5 +1,6 @@
-.root {
+:root {
   --team-color: #003594;
+  --team-text-color: #66A9FF;
 }
 
 body {
@@ -36,8 +37,10 @@ body {
   color: white;
 }
 
+
+
 .sidebar-nav a.active {
-  background-color: #304357;
+  background-color: var(--team-color);
   color: white;
   font-weight: bold;
 }
@@ -67,6 +70,7 @@ body {
   background-color: #1c2631;
   padding: 20px;
   border-radius: 10px;
+  border: 2px solid var(--team-color);
 }
 
 .card-grid {
@@ -79,6 +83,7 @@ body {
   font-size: 28px;
   font-weight: bold;
   margin-bottom: 0;
+  color: var(--team-text-color);
 }
 
 .card h3 {
