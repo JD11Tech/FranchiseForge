@@ -106,6 +106,12 @@ function updateDashboard (selectedTeam) {
   seasonRecord.textContent = `${selectedTeam.wins}-${selectedTeam.losses}`;
   projectedCap.textContent = `$${selectedTeam.projectedCap / 1000000}M`;
   teamInfo.textContent = `${selectedTeam.name} • ${selectedTeam.season} Season`;
+
+  document.documentElement.style.setProperty(
+  "--team-color",
+  selectedTeam.color
+  );
+
   document.documentElement.style.setProperty(
   "--team-text-color",
   selectedTeam.textColor

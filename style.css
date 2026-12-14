@@ -330,3 +330,43 @@ body {
     width: 100%;
   }
 }
+
+
+/* contract page */
+
+.contracts-header {
+  margin-bottom: 24px;
+}
+
+.contract-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.contract-card {
+  background-color: #2B3B4C;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--team-color);
+}
+
+.contract-card h3 {
+  color: #b5c6d8;
+  font-size: 16px;
+  font-weight: normal;
+  margin-top: 0;
+}
+
+.contract-card p {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .contract-summary {
+    grid-template-columns: 1fr;
+  }
+}
