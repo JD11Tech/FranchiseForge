@@ -14,6 +14,10 @@ const projectedCap = document.querySelector("#projected-cap");
 
 const teamSelect = document.querySelector("#team-select");
 
+const contractsBody = document.querySelector("#contracts-body");
+const totalContractValue = document.querySelector("#total-contract-value");
+const currentCapHit = document.querySelector("#current-cap-hit");
+const expiringContracts = document.querySelector("#expiring-contracts");
 
 const teamInfo = document.querySelector(".team-info");
 
@@ -55,6 +59,7 @@ teamSelect.addEventListener("change", function() {
 
   updateDashboard(selectedTeam);
   updateRoster();
+  updateContracts();
 });
 
 
@@ -70,9 +75,35 @@ const team = {
   textColor: "#66A9FF",
 
   roster: [
-    { name: "Dak Prescott", position: "QB", overall: 89, age: 35 },
-    { name: "CeeDee Lamb", position: "WR", overall: 94, age: 29 },
-    { name: "Micah Parsons", position: "DE", overall: 95, age: 29 }
+    { name: "Dak Prescott", 
+      position: "QB", 
+      overall: 89, 
+      age: 35,
+      salary: 40000000,
+      signingBonus: 10000000,
+      yearsLeft: 3,
+      capHit: 50000000,
+    },
+
+    { name: "CeeDee Lamb", 
+      position: "WR", 
+      overall: 94, 
+      age: 29,
+      salary: 25000000,
+      signingBonus: 5000000,
+      yearsLeft: 4,
+      capHit: 30000000,
+    },
+
+    { name: "Micah Parsons",
+      position: "DE", 
+      overall: 95, 
+      age: 29,
+      salary: 20000000,
+      signingBonus: 5000000,
+      yearsLeft: 2,
+      capHit: 25000000,
+      },
   ]
 };
 
@@ -88,9 +119,36 @@ const eagles = {
   textColor: "#5DD6C5",
 
   roster: [
-    { name: "Jalen Hurts", position: "QB", overall: 91, age: 30 },
-    { name: "A.J. Brown", position: "WR", overall: 93, age: 31 },
-    { name: "Saquon Barkley", position: "HB", overall: 94, age: 31 }
+    { name: "Jalen Hurts", 
+    position: "QB", 
+    overall: 91, 
+    age: 30,
+    salary: 35000000,
+    signingBonus: 10000000,
+    yearsLeft: 3,
+    capHit: 45000000,
+    },
+
+    { name: "A.J. Brown", 
+      position: "WR", 
+      overall: 93, 
+      age: 31,
+      salary: 28000000,
+      signingBonus: 7000000,
+      yearsLeft: 2,
+      capHit: 35000000,
+    },
+
+    { name: "Saquon Barkley", 
+      position: "HB", 
+      overall: 94, 
+      age: 31, 
+      salary: 18000000,
+      signingBonus: 4000000,
+      yearsLeft: 1,
+      capHit: 22000000,
+    },
+
   ]
 };
 
@@ -162,6 +220,7 @@ function updateRoster() {
     return matchesPosition && matchesSearch;
   });
 
+  
 
   // Sort the filtered players
   filteredPlayers.sort(function(a, b) {
@@ -182,10 +241,51 @@ function updateRoster() {
 
   // Display the final roster
   renderRoster(filteredPlayers);
-}
+};
+
+
+function updateContracts() {
+  const selectedTeam = teams[teamSelect.value];
+  const roster = selectedTeam.roster;
+
+  const totalValue = roster.reduce((total, player) => {
+    return total + (player.salary * player.yearsLeft) + player.signingBonus;
+  }, 0);
+
+  const totalCapHit = roster.reduce((total, player) => {
+    return total + player.capHit;
+  }, 0);
+
+  const expiringCount = roster.filter((player) => {
+    return player.yearsLeft === 1;
+  }).length;
+
+  totalContractValue.textContent = `$${(totalValue / 1000000).toFixed(1)}M`;
+  currentCapHit.textContent = `$${(totalCapHit / 1000000).toFixed(1)}M`;
+  expiringContracts.textContent = expiringCount;
+
+  contractsBody.innerHTML = ""; 
+  roster.forEach((player) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${player.name}</td>
+      <td>${player.position}</td>
+      <td>${player.salary}</td>
+      <td>${player.signingBonus}</td>
+      <td>${player.yearsLeft}</td>
+      <td>${player.capHit}</td>
+      `;
+
+      contractsBody.appendChild(row);
+
+    });
+  };
+
 
 
 updateRoster();
+updateContracts();
 
 positionFilter.addEventListener("change", function() {
   updateRoster();
